@@ -1,43 +1,40 @@
-"use client" // This is a client component
 
-import React, { useEffect, useRef, ReactNode } from "react"
+"use client";
+
+import React, { useEffect, useRef, ReactNode } from "react";
 
 interface Props {
-  offset?: string
-  children?: ReactNode
+  offset?: string;
+  children?: ReactNode;
 }
 
 export default function SlideUp({ children, offset = "0px" }: Props) {
-  const ref = useRef<HTMLDivElement | null>(null)
+  const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove("opacity-0")
-            entry.target.classList.add("animate-slideUpCubiBezier")
-          }
-        })
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          element.classList.remove("opacity-0");
+          element.classList.add("animate-slideUpCubiBezier");
+
+          observer.unobserve(element);
+        }
       },
       { rootMargin: offset }
-    )
+    );
 
-    const element = ref.current
-    if (element) {
-      observer.observe(element)
-    }
+    observer.observe(element);
 
-    return () => {
-      if (element) {
-        observer.unobserve(element)
-      }
-    }
-  }, [offset]) // Added `offset` as a dependency
+    return () => observer.disconnect();
+  }, [offset]);
 
   return (
     <div ref={ref} className="relative opacity-0">
       {children}
     </div>
-  )
+  );
 }

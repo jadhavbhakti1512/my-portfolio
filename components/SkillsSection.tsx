@@ -1,91 +1,105 @@
+
 "use client";
 
 import React from "react";
-import dynamic from "next/dynamic";
+import { motion } from "framer-motion";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiNodedotjs,
-  SiMysql,
-  SiPython,
-  SiPowerbi,
-  SiGooglecloud,
-  SiWordpress,
-  SiPhp,
-  SiShopify,
-  SiTensorflow,
-  SiPandas,
-  SiNumpy,
+  SiReact, SiNextdotjs, SiNodedotjs, SiMysql,
+  SiPython, SiPowerbi, SiGooglecloud, SiWordpress,
+  SiPhp, SiShopify, SiTensorflow, SiPandas, SiNumpy,
 } from "react-icons/si";
 
-const MotionDiv = dynamic(
-  () => import("framer-motion").then((mod) => mod.motion.div),
-  { ssr: false }
-);
-
 const skills = [
-  { name: "React.js", icon: <SiReact size={40} color="#61DBFB" /> },
-  { name: "Next.js", icon: <SiNextdotjs size={40} /> },
-  { name: "Node.js", icon: <SiNodedotjs size={40} color="#68A063" /> },
-  { name: "MySQL", icon: <SiMysql size={40} color="#4479A1" /> },
-  { name: "Python", icon: <SiPython size={40} color="#306998" /> },
-  { name: "Power BI", icon: <SiPowerbi size={40} color="#F2C811" /> },
-  { name: "GCP", icon: <SiGooglecloud size={40} color="#4285F4" /> },
-  { name: "WordPress", icon: <SiWordpress size={40} color="#21759B" /> },
-  { name: "PHP", icon: <SiPhp size={40} color="#8892BE" /> },
-  { name: "Shopify", icon: <SiShopify size={40} color="#95BF47" /> },
-  { name: "TensorFlow", icon: <SiTensorflow size={40} color="#FF6F00" /> },
-  { name: "Pandas", icon: <SiPandas size={40} color="#150458" /> },
-  { name: "NumPy", icon: <SiNumpy size={40} color="#013243" /> },
+  { name: "React.js", icon: SiReact, color: "#61DBFB" },
+  { name: "Next.js", icon: SiNextdotjs, color: "#ffffff" },
+  { name: "Node.js", icon: SiNodedotjs, color: "#68A063" },
+  { name: "MySQL", icon: SiMysql, color: "#4479A1" },
+  { name: "Python", icon: SiPython, color: "#FFD43B" },
+  { name: "Power BI", icon: SiPowerbi, color: "#F2C811" },
+  { name: "GCP", icon: SiGooglecloud, color: "#4285F4" },
+  { name: "WordPress", icon: SiWordpress, color: "#21759B" },
+  { name: "PHP", icon: SiPhp, color: "#8892BE" },
+  { name: "Shopify", icon: SiShopify, color: "#95BF47" },
+  { name: "TensorFlow", icon: SiTensorflow, color: "#FF6F00" },
+  { name: "Pandas", icon: SiPandas, color: "#E0AAFF" },
+  { name: "NumPy", icon: SiNumpy, color: "#4DABCF" },
 ];
 
 const SkillsSection = () => {
   return (
-    <section id="skills" className="py-16 px-4 md:px-12">
-      <h1 className="my-10 text-center font-bold text-4xl">
-        My Skills
-        <hr className="w-6 h-1 mx-auto my-4 bg-teal-500 border-0 rounded" />
-      </h1>
+    <section
+      id="skills"
+      className="relative overflow-hidden bg-neutral-100 px-5 py-16 dark:bg-[#080f1c] sm:px-8"
+    >
+      <div className="pointer-events-none absolute left-1/4 top-10 h-60 w-60 rounded-full bg-teal-500/10 blur-[100px]" />
 
-      <div className="relative w-full h-96 flex items-center justify-center">
-        {skills.map((skill, index) => {
-          const angle = (index / skills.length) * 2 * Math.PI;
-          const radius = 140;
-          const x = radius * Math.cos(angle);
-          const y = radius * Math.sin(angle);
+      <div className="relative z-10 mx-auto max-w-5xl">
 
-          // Determine tooltip position
-          let tooltipClass = "bottom-full mb-2"; // default above
-          if (y > 0) tooltipClass = "top-full mt-2"; // below for bottom-half
-          if (Math.abs(x) > Math.abs(y)) {
-            tooltipClass = x > 0 ? "left-full ml-2" : "right-full mr-2"; // side for left/right
-          }
+        {/* Heading */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mb-10 text-center"
+        >
+          <span className="text-xs font-bold uppercase tracking-[0.25em] text-teal-500">
+            What I Work With
+          </span>
 
-          return (
-            <MotionDiv
-              key={index}
-              className="absolute flex flex-col items-center justify-center cursor-pointer"
-              initial={{ x: 0, y: 0, scale: 0 }}
-              animate={{ x, y, scale: 1 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20, delay: index * 0.1 }}
-              whileHover={{ scale: 1.3 }}
-            >
-              <div className="relative group flex flex-col items-center">
-                {skill.icon}
-                <span
-                  className={`absolute ${tooltipClass} px-3 py-1 bg-gray-800 text-white text-sm md:text-base font-semibold rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-50`}
-                >
+          <h2 className="mt-2 text-3xl font-extrabold text-neutral-900 sm:text-4xl dark:text-white">
+            My{" "}
+            <span className="bg-gradient-to-r from-teal-500 to-cyan-500 bg-clip-text text-transparent">
+              Skills
+            </span>
+          </h2>
+
+          <div className="mx-auto mt-3 h-1 w-12 rounded-full bg-teal-500" />
+        </motion.div>
+
+        {/* Compact Skill Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {skills.map((skill, index) => {
+            const Icon = skill.icon;
+
+            return (
+              <motion.div
+                key={skill.name}
+                initial={{ opacity: 0, scale: 0.8, y: 15 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: index * 0.04 }}
+                whileHover={{ y: -5, scale: 1.06 }}
+                className="group flex cursor-pointer items-center gap-2.5 rounded-xl border border-neutral-200 bg-white/80 px-4 py-3 shadow-sm transition-all duration-300 hover:border-teal-500/50 hover:bg-teal-500/5 hover:shadow-lg hover:shadow-teal-500/10 dark:border-gray-700 dark:bg-white/[0.04] dark:hover:bg-teal-500/10"
+              >
+                <Icon
+                  size={23}
+                  style={{ color: skill.color }}
+                  className="transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+                />
+
+                <span className="text-sm font-semibold text-neutral-700 transition-colors group-hover:text-teal-600 dark:text-gray-200 dark:group-hover:text-teal-400">
                   {skill.name}
                 </span>
-              </div>
-            </MotionDiv>
-          );
-        })}
-      </div>
+              </motion.div>
+            );
+          })}
+        </div>
 
-      <p className="mt-10 text-center text-gray-600 dark:text-gray-400 text-lg">
-        Full-Stack Developer | Cloud Engineer | AI/ML Enthusiast | Data Engineer
-      </p>
+        {/* Bottom Caption */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+          className="mt-8 text-center text-sm text-neutral-500 dark:text-gray-400"
+        >
+          Development <span className="mx-2 text-teal-500">✦</span>
+          Cloud <span className="mx-2 text-teal-500">✦</span>
+          Data & AI
+        </motion.p>
+
+      </div>
     </section>
   );
 };
