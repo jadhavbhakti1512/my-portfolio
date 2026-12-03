@@ -5,6 +5,7 @@ import FAQChatbot from "@/components/FAQChatbot"
 import Projects from "@/components/Projects"
 import SkillsSection from "@/components/SkillsSection";
 import Contact from "@/components/Contact";
+import CreativeSection from "@/components/CreativeSection";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Projects />
       <ProjectsSection />
       <AboutSection />
+      <CreativeSection />
       <Contact />
       <FAQChatbot /> 
        
