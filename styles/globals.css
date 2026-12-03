@@ -1,3 +1,28 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Creative Gallery Auto Scroll */
+@keyframes creativeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.creative-marquee {
+  animation: creativeScroll 45s linear infinite;
+  width: max-content;
+}
+
+.creative-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creative-marquee {
+    animation: none;
+  }
+}

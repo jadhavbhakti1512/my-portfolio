@@ -9,23 +9,12 @@ import {
   BsArrowUpRightSquare,
   BsGithub,
 } from "react-icons/bs";
-import { FiExternalLink, FiCode } from "react-icons/fi";
+import { FiExternalLink } from "react-icons/fi";
 
 const projects = [
   {
-    name: "Rotten Fruit Detector",
-    number: "01",
-    category: "AI / Machine Learning",
-    description:
-      "An AI/ML project that classifies fresh vs rotten fruits using CNN and ResNet models with ~92% accuracy. Built end-to-end: data preprocessing, model training, FastAPI backend, and React frontend. Deployed with Docker on cloud for real-time predictions.",
-    image: "/Gemini_Generated_Image_vy1ryxvy1ryxvy1r.png",
-    technologies: ["Python", "CNN", "ResNet", "FastAPI", "React", "Docker"],
-    demoLink: "https://your-demo-link.com",
-    githubLink: "https://github.com/jadhavbhakti1512/rotten-fruit-classifier",
-  },
-  {
     name: "Systel Project",
-    number: "02",
+    number: "01",
     category: "Web Development",
     description:
       "A modern web application developed with Next.js and Tailwind CSS, featuring responsive design, dynamic routing, and optimized performance. Deployed on Vercel for live usage and testing.",
@@ -36,7 +25,7 @@ const projects = [
   },
   {
     name: "Portfolio Website",
-    number: "03",
+    number: "02",
     category: "Personal Project",
     description:
       "My personal portfolio showcasing projects, skills, and experience. Built with Next.js, Tailwind CSS, and React, featuring smooth scrolling, responsive design, and interactive elements. Deployed on Vercel for live access.",
@@ -183,7 +172,6 @@ const ProjectsSection = () => {
             </motion.div>
           ))}
         </div>
-
       </div>
     </section>
   );
