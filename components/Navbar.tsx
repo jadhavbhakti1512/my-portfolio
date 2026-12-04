@@ -18,6 +18,7 @@ const NAV_ITEMS: Array<NavItem> = [
   { label: "Home", page: "home" },
   { label: "About Me", page: "about" },
   { label: "Projects", page: "projects" },
+  { label: "Experience", page: "experience" },
   { label: "Certifications", page: "certifications" },
   { label: "Resume", href: "/resume.pdf" },
 ];

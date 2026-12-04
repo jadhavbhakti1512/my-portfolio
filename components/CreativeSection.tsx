@@ -46,27 +46,17 @@ export default function CreativeSection() {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={duplicate ? -1 : 0}
+          aria-label="View artwork on Instagram"
           className="group relative block w-40 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400 hover:shadow-lg dark:border-white/10 dark:bg-white/5 sm:w-48"
         >
           <div className="relative aspect-[4/3] overflow-hidden">
             <Image
               src={art.image}
-              alt={art.title}
+              alt="Creative artwork"
               fill
               sizes="192px"
               className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
-
-            <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-
-            <div className="absolute bottom-2 left-2 right-2">
-              <p className="text-[10px] font-medium text-cyan-300">
-                {art.category}
-              </p>
-              <h3 className="truncate text-xs font-semibold text-white">
-                {art.title}
-              </h3>
-            </div>
           </div>
         </a>
       ))}
@@ -78,7 +68,7 @@ export default function CreativeSection() {
       id="creative"
       className="relative overflow-hidden bg-slate-50 px-5 py-12 text-slate-900 transition-colors duration-500 dark:bg-[#080f1c] dark:text-white md:px-10 md:py-14"
     >
-      {/* Subtle background accents */}
+      {/* Background accents */}
       <div className="pointer-events-none absolute -left-20 top-10 h-48 w-48 rounded-full bg-cyan-400/10 blur-[90px]" />
       <div className="pointer-events-none absolute -right-20 bottom-0 h-48 w-48 rounded-full bg-teal-400/10 blur-[90px]" />
 
@@ -141,9 +131,6 @@ export default function CreativeSection() {
           </div>
         </div>
 
-        <p className="mt-3 text-center text-[11px] text-slate-400 dark:text-gray-500">
-          Hover to pause · Click to explore
-        </p>
       </div>
     </section>
   );
