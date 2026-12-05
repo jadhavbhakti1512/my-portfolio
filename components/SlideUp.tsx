@@ -6,14 +6,25 @@ import React, { useEffect, useRef, ReactNode } from "react";
 interface Props {
   offset?: string;
   children?: ReactNode;
+  className?: string;
 }
 
-export default function SlideUp({ children, offset = "0px" }: Props) {
+export default function SlideUp({
+  children,
+  offset = "0px",
+  className = "",
+}: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
+
+    // Respect reduced-motion accessibility preference
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      element.classList.remove("opacity-0");
+      return;
+    }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -24,7 +35,11 @@ export default function SlideUp({ children, offset = "0px" }: Props) {
           observer.unobserve(element);
         }
       },
-      { rootMargin: offset }
+      {
+        root: null,
+        rootMargin: offset,
+        threshold: 0.1,
+      }
     );
 
     observer.observe(element);
@@ -33,7 +48,10 @@ export default function SlideUp({ children, offset = "0px" }: Props) {
   }, [offset]);
 
   return (
-    <div ref={ref} className="relative opacity-0">
+    <div
+      ref={ref}
+      className={`relative opacity-0 ${className}`}
+    >
       {children}
     </div>
   );
