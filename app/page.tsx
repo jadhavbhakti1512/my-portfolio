@@ -1,26 +1,48 @@
-import AboutSection from "@/components/AboutSection"
-import HeroSection from "@/components/HeroSection"
-import ProjectsSection from "@/components/Certifications"  
-import FAQChatbot from "@/components/FAQChatbot"
-import Projects from "@/components/Projects"
+
+import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
 import SkillsSection from "@/components/SkillsSection";
-import Contact from "@/components/Contact";
-import CreativeSection from "@/components/CreativeSection";
 import ExperienceSection from "@/components/ExperienceSection";
+import Projects from "@/components/Projects";
+import Certifications from "@/components/Certifications";
+import CreativeSection from "@/components/CreativeSection";
+import Contact from "@/components/Contact";
+import FAQChatbot from "@/components/FAQChatbot";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-3xl px-4 sm:px-6 md:max-w-5xl ">
+    <main className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+
+      {/* 1. Hero Section */}
       <HeroSection />
+
+     
+
+      {/* 3. Skills Section */}
       <SkillsSection />
+
+      {/* 4. Experience Section */}
       <ExperienceSection />
+
+      {/* 5. Projects Section */}
       <Projects />
-      <ProjectsSection />
-      <AboutSection />
+
+      {/* 6. Certifications Section */}
+      <Certifications />
+
+      {/* 7. Creative Section */}
       <CreativeSection />
+
+       {/* 2. About Section */}
+      <AboutSection />
+
+
+      {/* 8. Contact Section */}
       <Contact />
-      <FAQChatbot /> 
-       
+
+      {/* 9. FAQ Chatbot */}
+      <FAQChatbot />
+
     </main>
-  )
+  );
 }
